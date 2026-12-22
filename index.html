@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#900b0b">
+  <meta name="color-scheme" content="light">
+  <title>许家印的礼物</title>
+  <meta name="description" content="一份沉甸甸的心意，等你签收。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="许家印的礼物">
+  <meta property="og:description" content="一份沉甸甸的心意，等你签收。">
+  <meta property="og:image" content="https://skyluo156-ship-it.github.io/xu-gift/parcel.webp">
+  <meta property="og:image:alt" content="系着金色蝴蝶结的红色礼盒">
+  <meta property="og:url" content="https://skyluo156-ship-it.github.io/xu-gift/">
+  <link rel="canonical" href="https://skyluo156-ship-it.github.io/xu-gift/">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="./brush.woff" type="font/woff" crossorigin>
+  <link rel="preload" as="image" href="./skyline.webp">
+  <link rel="stylesheet" href="./card.css">
+  <script src="./card.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" width="0" height="0">
+    <defs>
+      <g id="key" fill="none" stroke="currentColor" stroke-linejoin="miter">
+        <path stroke-width="1.35" d="M94 1H1V94M89 7H41v10H17v24H7v48M1 30h10V11h19V1"/>
+        <path stroke-width="1.45" d="M67 7v6H51v10H23v28H13v16H7M34 17v-6h-4v6m-13 13h-6v4h6"/>
+        <path stroke-width="1.5" d="M30 23v19h12V30H30m0 8h7v-4M23 30h7"/>
+        <path d="M6 6h5v5H6zM20 20h3v3h-3zM48 43l4 5-4 4-5-4z" fill="currentColor" stroke="none"/>
+      </g>
+      <g id="flourish" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <path d="M2 13h22c6 0 6-8 1-8-4 0-4 5-1 5M11 13c2-1 2-5 5-5 5 0 1 7 8 7h9c4 0 4-6 0-6-3 0-3 3-2 3M17 16h3c8 0 7 5 13 5h6"/>
+      </g>
+      <symbol id="share-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m7.7 10.5 7.6-4m-7.6 7 7.6 4"/>
+      </symbol>
+      <symbol id="close-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    </defs>
+  </svg>
+  <main id="card">
+    <div class="scenery" aria-hidden="true"></div>
+    <div class="motes" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true">
+      <svg class="nw" viewBox="0 0 94 94"><use href="#key"/></svg>
+      <svg class="ne" viewBox="0 0 94 94"><use href="#key"/></svg>
+      <svg class="sw" viewBox="0 0 94 94"><use href="#key"/></svg>
+      <svg class="se" viewBox="0 0 94 94"><use href="#key"/></svg>
+    </div>
+    <button id="sound" aria-label="音效" aria-pressed="true" title="关闭音效" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path d="M11 4.5 5.8 9H2.9v6h2.9l5.2 4.5z"/>
+        <path class="on" d="M15 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/>
+        <path class="off" d="m15.5 9.5 5 5m0-5-5 5"/>
+      </svg>
+    </button>
+    <section class="cover" id="cover" aria-labelledby="title">
+      <header class="greeting">
+        <div class="headline">
+          <h1 class="foil" id="title" tabindex="-1">许家印的礼物</h1>
+          <span class="seal" aria-hidden="true">亲启</span>
+        </div>
+        <p>一份沉甸甸的心意，等你签收</p>
+      </header>
+      <button class="gift-action" type="button" id="unwrap" aria-label="拆开礼物">
+        <span class="present">
+          <img src="./parcel.webp" width="1536" height="1024" alt="" draggable="false" fetchpriority="high">
+        </span>
+        <span class="open-gift">
+          <svg viewBox="0 0 40 26" aria-hidden="true"><use href="#flourish"/></svg>
+          <span>拆开礼物</span>
+          <svg viewBox="0 0 40 26" aria-hidden="true"><use href="#flourish"/></svg>
+        </span>
+      </button>
+      <p class="fineprint">趣味贺卡<span>·</span>仅供娱乐</p>
+      <noscript>请开启浏览器的 JavaScript 功能后拆礼物。</noscript>
+    </section>
+    <section class="received" id="received" aria-labelledby="congrats" hidden>
+      <h2 class="foil" id="congrats" tabindex="-1">恭喜你，一夜暴负！</h2>
+      <article class="ticket">
+        <header>
+          <h3>恒大债务签收单</h3>
+          <div class="red-stamp" aria-label="已签收">已签收</div>
+          <p class="amount">约 <strong>2.4</strong> 万亿元</p>
+        </header>
+        <div class="perforation" aria-hidden="true"></div>
+        <details open id="breakdown">
+          <summary><span>债务明细</span><time datetime="2023-06-30">截至 2023.06.30</time>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 5 5 5-5"/></svg>
+          </summary>
+          <dl class="ledger">
+            <div><dt>贸易及其他应付款</dt><dd>10,565.7 亿元</dd></div>
+            <div><dt>借款</dt><dd>6,247.7 亿元</dd></div>
+            <div><dt>合约负债</dt><dd>6,039.8 亿元</dd></div>
+            <div><dt>其他负债</dt><dd>1,028.8 亿元</dd></div>
+            <div class="sum"><dt>负债合计</dt><dd>23,882.0 亿元</dd></div>
+          </dl>
+          <p class="source">数据取自<a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0827/2023082700150_c.pdf#page=1" target="_blank" rel="noopener noreferrer">中国恒大集团 2023 年中期业绩公告</a></p>
+        </details>
+        <button id="repay" class="ruby" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M19 8H5a2.4 2.4 0 0 1 0-4.8h13v3M2.6 5.6V18a2 2 0 0 0 2 2H19a2 2 0 0 0 2-2v-2.1M21 12v-2a2 2 0 0 0-2-2"/><path d="M22 12h-5a2 2 0 0 0 0 4h5z"/><circle fill="currentColor" stroke="none" r=".8" cx="17.3" cy="14"/>
+          </svg>自动还款
+        </button>
+        <p class="note">纯属娱乐，不转移债务，也不会扣款</p>
+      </article>
+      <div class="secondary">
+        <button id="again" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 8.5A9 9 0 1 0 21 13M20.3 3v5.5h-5.5"/></svg>重新拆礼
+        </button>
+        <span aria-hidden="true"></span>
+        <button data-share type="button"><svg aria-hidden="true"><use href="#share-icon"/></svg>转赠好友</button>
+      </div>
+    </section>
+    <div id="confetti" aria-hidden="true"></div>
+  </main>
+  <dialog id="shortfall" aria-labelledby="failed" aria-describedby="gap noCharge">
+    <button class="close" type="button" aria-label="关闭"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+    <svg class="purse" viewBox="0 0 112 94" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="metal" x2=".2" y2="1"><stop stop-color="#ffe59c"/><stop offset="1" stop-color="#f99829"/></linearGradient>
+        <linearGradient id="hide" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fb6641"/><stop offset="1" stop-color="#ba1615"/></linearGradient>
+      </defs>
+      <ellipse cx="56" cy="87" rx="37" ry="4" fill="#a93110" opacity=".13"/>
+      <g transform="rotate(-8 53 55)">
+        <rect x="14" y="26" width="75" height="55" rx="9" fill="#941e13"/>
+        <path d="M23 33h59v20H23a8 8 0 0 1 0-20" fill="#6d1c0a"/>
+        <circle cx="61" cy="25" r="21" fill="url(#metal)" stroke="#d87b0b" stroke-width="2"/>
+        <circle cx="61" cy="25" r="16" stroke="#fff1b5" stroke-width="1.8"/>
+        <path d="m54 17 7 8 7-8M55 25h12m-12 5h12m-6-5v10" stroke="#af530f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 34c.5 5 3 7 9 7h63q9 0 9 9v24q0 9-9 9H24q-10 0-10-10z" fill="url(#hide)" stroke="#b32e11" stroke-width="1.3"/>
+        <path d="M20 45v27q0 5 5 5h60q5 0 5-5V51q0-5-5-5H24" stroke="#ffc78c" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+        <path d="M96 54H77a8 8 0 0 0 0 16h19q4 0 4-4v-8q0-4-4-4" fill="#a41f0b"/>
+        <circle cx="79" cy="62" r="4" fill="url(#metal)"/>
+      </g>
+    </svg>
+    <h2 id="failed">余额不足</h2>
+    <p id="gap">还差 <strong>2.4 万亿元</strong></p>
+    <p id="noCharge">本次扣款 0 元，钱包保住了。</p>
+    <button class="ruby" data-share type="button"><svg aria-hidden="true"><use href="#share-icon"/></svg>转赠好友</button>
+    <button class="dismiss" type="button" autofocus>我再想想</button>
+  </dialog>
+  <dialog id="share-help" aria-labelledby="share-title">
+    <button class="close" type="button" aria-label="关闭"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+    <h2 id="share-title">转赠好友</h2>
+    <p>长按复制链接，发给好友拆礼物。</p>
+    <input type="url" readonly aria-label="贺卡网址" id="card-link">
+    <button type="button" class="ruby dismiss">知道了</button>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
