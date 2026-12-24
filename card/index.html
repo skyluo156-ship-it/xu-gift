@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#811d12">
+<title>新春贺卡</title>
+<style>@font-face{font-family:ink;src:url(art/ink.woff) format('woff');font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#4a2418}
+html,body,h1,h2,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;padding:0}
+button:focus-visible{outline:3px solid #c18951;outline-offset:3px}
+[hidden]{display:none!important}
+#view{--hue:#801c13;color:#fff0cc;position:relative;isolation:isolate;display:flex;flex-direction:column;text-align:center;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 15%,#ffdb8833,transparent 74%),linear-gradient(170deg,#27060008,#13010066),var(--hue);padding:18px 0}
+#view:before{z-index:-1;position:absolute;content:"";inset:0;background:radial-gradient(circle at 35% 19%,#ffd89588 1px,transparent 1.6px) 0 0/91px 126px,radial-gradient(circle at 12% 0%,#ffdc9155 1.4px,transparent 2px) 0 0/113px 153px;pointer-events:none}
+#scene{margin:auto;width:100%;padding:0 0 3px}
+#letter{position:relative;max-width:92vw;width:min(398px,max(296px,calc((100vh - 92px) / var(--r,1.7))));width:min(398px,max(296px,calc((100svh - 92px) / var(--r,1.7))));margin:0 auto;border-radius:17px;overflow:hidden;box-shadow:0 28px 45px #1e040650,0 0 0 2px #eec77d}
+#photo{display:block;width:100%;height:auto;user-select:auto;-webkit-touch-callout:default}
+.folded #letter{cursor:pointer;user-select:none}
+.folded #photo{pointer-events:none}
+#pocket{display:none;position:absolute;inset:auto 0 0;background:linear-gradient(122deg,#c6361b,#930f0c);border-top:2px solid #f6c971;color:#fff0c2;height:21%;box-shadow:0 -8px 24px #49110633}
+#pocket:before,#pocket:after{content:"";position:absolute;top:0;width:50%;height:100%;pointer-events:none}
+#pocket:before{left:0;background:linear-gradient(to right top,#63040038 49%,#ffd68375 49.6%,transparent 50%)}
+#pocket:after{right:0;background:linear-gradient(to left top,#63040038 49%,#ffd68375 49.6%,transparent 50%)}
+.folded #pocket{display:flex;align-items:center;justify-content:center;padding:28px 16px 0}
+#wax{position:absolute;display:grid;place-items:center;top:0;transform:translateY(-50%);font:38px ink,serif;color:#8d420d;text-shadow:0 1px #fff5c7;width:70px;height:70px;border-radius:50%;background:linear-gradient(150deg,#d8902a,#ffecac 42%,#e5a237 79%,#fff7b9);box-shadow:0 4px 7px #52040070,inset 0 0 0 3px #e4a435,inset 0 0 0 5px #fff0a9,inset 0 0 0 7px #d69938}
+#address{position:relative;font:600 18px/1.4 serif;z-index:1;overflow-wrap:anywhere;text-shadow:0 1px 3px #721107}
+#hint{font:15px/1.6 serif;letter-spacing:1.5px;margin:19px 0 0;color:#fff0cd}
+#retry{border:1px solid #f5d9ad;padding:10px 20px;border-radius:22px;margin:18px auto 0}
+@keyframes present{from{opacity:.45;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){#letter.arrive{animation:present .4s ease-out}}
+@media(max-width:360px){#address{font-size:16px}#wax{width:60px;height:60px;font-size:32px}}
+</style></head>
+<body><section id="view" aria-label="新春贺卡">
+ <div id="scene">
+  <div id="letter" hidden><img id="photo" alt="新春贺卡"><div id="pocket"><span id="wax">启</span><span id="address"></span></div></div>
+  <p id="hint" role="status">正在展开贺卡…</p>
+  <button id="retry" hidden>重新加载</button>
+ </div>
+</section>
+
+<noscript>请在启用 JavaScript 的浏览器中打开贺卡。</noscript>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const BASE='https://skyluo156-ship-it.github.io/xu-gift/card/';
+const themes=[
+ {name:'笑口常开',subject:'奶蛙',art:'joy',bg:'#821f15', paper:'#fff0d7',ink:'#932119',text:'#643127',
+ wishes:['愿你新的一年，笑起来的时候，\n眼睛里都是小星星。','多吃两碗饭，少操一点心。\n今年也要开开心心呀！','把去年的烦恼留在昨晚，\n今天起，只管笑口常开。']},
+ {name:'岁岁相伴',subject:'双猫',art:'pair',bg:'#223956',paper:'#f6f6f0',ink:'#93241f',text:'#34475b',
+ wishes:['今年的第一场雪想和你看，\n往后的每一个新年也一样。','和你一起，把平常的日子，\n过成一年里最喜欢的样子。','新的一年，愿我们常见面，\n也常有说不完的话。']},
+ {name:'一帆风顺',subject:'山水',art:'lake',bg:'#103f40',paper:'#fcf2d9',ink:'#9c301a',text:'#214742',
+ wishes:['愿新岁所行皆坦途，\n心中有山海，身边有良人。','祝您新春安康，阖家和美。\n四季皆有好景，岁岁常得欢喜。','愿你扬帆有风，靠岸有灯。\n此去山高水长，处处皆春。']}
+];
+const example=i=>({i,to:'亲爱的你',from:'惦记你的人',body:themes[i].wishes[0],fold:true});
+function valid(d){
+ return !!d&&Number.isInteger(d.i)&&!!themes[d.i]&&typeof d.fold==='boolean'&&
+ ['to','from','body'].every(k=>typeof d[k]==='string'&&d[k].length<=(k==='body'?90:14)&&
+ !/[\x00-\x09\x0b-\x1f\x7f]/.test(d[k])&&(k==='body'||!d[k].includes('\n')))&&d.body.trim().length>0&&d.body.split('\n').length<=8;
+}
+function link(d){
+ if(!valid(d))throw Error('请检查贺卡文字');
+ const n=themes[d.i].wishes.indexOf(d.body);
+ const raw=[d.to,d.from,n<0?d.body:''].join('\0');
+ const payload=btoa(unescape(encodeURIComponent(raw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+ return BASE+'?v=1#s'+d.i+(d.fold?'1':'0')+(n+1)+payload+'Z';
+}
+function unpack(h){
+ if(!h||h==='#')return example(0);
+ const samples={'#wa':0,'#mao':1,'#shan':2};
+ if(Object.prototype.hasOwnProperty.call(samples,h))return example(samples[h]);
+ const m=/^#s([012])([01])([0-3])([A-Za-z0-9_-]{3,640})Z$/.exec(h);
+ if(!m)throw Error('链接不完整');
+ const [to,from,txt,extra]=decodeURIComponent(escape(atob(m[4].replace(/-/g,'+').replace(/_/g,'/')))).split('\0');
+ const d={i:+m[1],fold:m[2]==='1',to,from,body:m[3]==='0'?txt:themes[+m[1]].wishes[+m[3]-1]};
+ if(extra!==undefined||!valid(d)||link(d).split('#')[1]!==h.slice(1))throw Error('链接不完整');
+ return d;
+}
+const cache={};
+function loadImg(i){
+ if(!cache[i])cache[i]=new Promise((ok,no)=>{
+  const img=new Image();img.onload=()=>ok(img);img.onerror=()=>{delete cache[i];no(Error('插画暂时无法加载'))};
+  img.src='art/'+themes[i].art+'.webp';
+ });
+ return cache[i];
+}
+async function inkReady(){
+ try{if(document.fonts)await Promise.race([document.fonts.load('72px ink','岁岁相伴'),new Promise(f=>setTimeout(f,1200))])}catch(e){}
+}
+function canvas(w,h){const e=document.createElement('canvas');e.width=w;e.height=h;return e}
+function titled(img,i,w){
+ const h=Math.round(w*1.577),c=canvas(w,h),g=c.getContext('2d');
+ if(!i){g.drawImage(img,0,0,w,h);return c}
+ const ih=w*img.naturalHeight/img.naturalWidth,y=h-ih;
+ const grad=g.createLinearGradient(0,0,0,y+w*.13);
+ grad.addColorStop(0,i===1?'#aac7e6':'#f8e5be');
+ grad.addColorStop(.65,i===1?'#f6f6fb':'#fff5df');
+ grad.addColorStop(1,i===1?'#f4f7fb00':'#fff2d700');
+ g.fillStyle=themes[i].paper;g.fillRect(0,0,w,h);g.drawImage(img,0,y,w,ih+1);
+ g.fillStyle=grad;g.fillRect(0,0,w,y+w*.13);
+ g.fillStyle=i===1?'#fff':'#dca354';
+ for(let k=0;k<72;k++){g.globalAlpha=.12+.8*(k%8)/8;g.beginPath();g.arc(((k*2137)%709)/709*w,((k*1747)%459)/459*w*.31,1+w*.005*(k%4)/4,0,Math.PI*2);g.fill()}
+ g.globalAlpha=1;g.fillStyle=themes[i].ink;g.textAlign='center';g.textBaseline='middle';g.font=Math.round(w*.205)+'px ink,serif';
+ g.shadowColor='#fffff4';g.shadowBlur=w*.015;g.fillText(themes[i].name,w/2,w*.168,w*.88);
+ return c;
+}
+function wrap(g,str,max){
+ const out=[];
+ for(const p of str.split('\n')){
+  let row='';
+  const seq=typeof Intl!=='undefined'&&Intl.Segmenter?Array.from(new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(p),v=>v.segment):Array.from(p);
+  for(const ch of seq){
+   if(row&&g.measureText(row+ch).width>max&&!/^[，。？！；、…：”’）]$/.test(ch)){out.push(row);row=''}
+   row+=ch;
+  }
+  out.push(row);
+ }
+ return out;
+}
+async function poster(d){
+ const [img]=await Promise.all([loadImg(d.i),inkReady()]);
+ const t=themes[d.i],w=1080,art=titled(img,d.i,w),y=art.height;
+ let c=canvas(w,32),g=c.getContext('2d');
+ const font='52px "Songti SC","Noto Serif CJK SC",serif';
+ g.font=font;
+ const lines=wrap(g,d.body.trim().replace(/\n{3,}/g,'\n\n'),898);
+ const height=y+142+(d.to?86:0)+lines.length*82+(d.from?108:0);
+ c.height=height;g=c.getContext('2d');
+ g.fillStyle=t.paper;g.fillRect(0,0,w,height);
+ g.drawImage(art,0,0);
+ const wash=g.createLinearGradient(0,y-100,0,y+24);
+ wash.addColorStop(0,t.paper+'00');wash.addColorStop(1,t.paper);g.fillStyle=wash;g.fillRect(0,y-100,w,126);
+ g.fillStyle='#bd873f';g.fillRect(78,y+12,418,2);g.fillRect(584,y+12,418,2);
+ g.save();g.translate(540,y+12);
+ for(let k=0;k<5;k++){g.rotate(2*Math.PI/5);g.beginPath();g.arc(0,-13,9,0,2*Math.PI);g.fill()}
+ g.restore();
+ g.textAlign='center';g.textBaseline='middle';let at=y+102;
+ if(d.to){g.fillStyle=t.ink;g.font='bold 55px serif';g.fillText('致  '+d.to,540,at,940);at+=86}
+ g.fillStyle=t.text;g.font=font;
+ for(const s of lines){g.fillText(s,540,at,950);at+=82}
+ if(d.from){
+  g.fillStyle=t.ink;g.textAlign='right';g.font='48px serif';g.fillText(d.from,915,at+10,807);
+  g.fillStyle='#b62c20';g.fillRect(936,at-26,67,67);
+  g.font='52px ink,serif';g.fillStyle='#fff5da';g.textAlign='center';g.fillText('福',970,at+10);
+ }
+ g.lineWidth=4;g.strokeStyle='#d7a651';g.strokeRect(12,12,w-24,height-24);
+ g.lineWidth=2;g.strokeStyle='#fff2c4';g.strokeRect(18,18,w-36,height-36);
+ return c;
+}
+
+let version=0;
+async function showCard(d,preview){
+ const count=++version,root=$('view'),letter=$('letter'),photo=$('photo'),hint=$('hint'),t=themes[d.i];
+ root.style.setProperty('--hue',t.bg);root.hidden=false;
+ $('retry').hidden=letter.hidden=true;hint.textContent='正在展开贺卡…';
+ $('retry').onclick=()=>showCard(d,preview);
+ try{
+  const c=await poster(d);if(count!==version)return;
+  const jpeg=c.toDataURL('image/jpeg',.94);
+  function open(){
+   root.classList.remove('folded');letter.style.setProperty('--r',c.height/c.width);
+   photo.src=jpeg;photo.alt=[t.name,d.to,d.body,d.from].filter(Boolean).join('，');
+   letter.removeAttribute('role');letter.removeAttribute('tabindex');letter.removeAttribute('aria-label');
+   letter.onclick=null;letter.onkeydown=null;letter.classList.remove('arrive');void letter.offsetWidth;letter.classList.add('arrive');
+   hint.textContent=preview?'这是收卡人看到的效果':'长按图片，保存这份祝福';
+   if(preview)root.scrollTop=0;else window.scrollTo(0,0);
+  }
+  if(d.fold){
+   root.classList.add('folded');
+   const front=canvas(1080,1820);front.getContext('2d').drawImage(c,0,0);
+   letter.style.setProperty('--r',1820/1080);
+   photo.src=front.toDataURL('image/jpeg',.93);photo.alt=t.name;
+   $('address').textContent=(d.to||'有缘人')+'  亲启';
+   hint.textContent='轻触贺卡，拆开新春来信';
+   letter.setAttribute('role','button');letter.setAttribute('tabindex','0');letter.setAttribute('aria-label','拆开寄给'+(d.to||'你')+'的新春贺卡');
+   letter.onclick=open;letter.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+  }else open();
+  letter.hidden=false;
+ }catch(e){if(count===version){hint.textContent='插画暂时没加载出来，请检查网络后重试。';$('retry').hidden=false}}
+}
+
+function receive(){
+ try{
+  if(location.search.includes('v=1')&&location.hash.length<2)throw Error('截断');
+  const d=unpack(location.hash);document.title=themes[d.i].name+' · 新春贺卡';showCard(d,false);
+ }catch(e){
+  version++;$('letter').hidden=true;$('retry').hidden=true;$('hint').textContent='贺卡网址不完整，请复制整条网址重新打开。';
+ }
+}
+window.addEventListener('hashchange',receive);receive();
+</script>
+</body></html>
