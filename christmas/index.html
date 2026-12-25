@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>冬日来信 · 圣诞贺卡</title><style>html{color-scheme:dark;background:#02132e;font:16px system-ui,sans-serif}body{margin:0;height:100vh;display:grid;place-items:center;text-align:center;color:#f6e4c9}#msg{padding:24px;line-height:1.65;max-width:28rem}</style></head><body><div id="msg" role="status">❄️<br>正在拆开冬日来信…</div><script>
+(async()=>{
+const status=document.getElementById('msg');
+try {
+ const key=location.hash.slice(1); if(!/^[A-Za-z0-9_-]{43}$/.test(key)) {status.textContent='贺卡网址不完整，请重新打开对方发送的完整链接。';return;}
+ const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const k=await crypto.subtle.importKey('raw',decode(key.replace(/-/g,'+').replace(/_/g,'/')+'='),'AES-GCM',false,['decrypt']);
+ const parts=await Promise.all(Array.from({length:9},async(_,i)=>{const res=await fetch('part-'+String(i).padStart(2,'0'),{cache:'force-cache'});if(!res.ok)throw new Error('load');return new Uint8Array(await res.arrayBuffer());})); const bytes=new Uint8Array(parts.reduce((n,p)=>n+p.length,0)); let offset=0; for(const part of parts){bytes.set(part,offset);offset+=part.length;}
+ const data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.slice(12))));
+ const types={'webp':'image/webp','jpg':'image/jpeg','svg':'image/svg+xml','mp3':'audio/mpeg','js':'text/javascript'};
+ const object=(s,t)=>URL.createObjectURL(new Blob([s],{type:t}));
+ const urls={}; for(const [name,value] of Object.entries(data)){const ext=name.split('.').pop();if(ext in types)urls[name]=object(decode(value),types[ext]);}
+ let css=new TextDecoder().decode(decode(data['winter.css'])); for(const [name,url] of Object.entries(urls))css=css.split('url('+name+')').join('url('+url+')');
+ urls['winter.css']=object(css,'text/css');
+ let html=new TextDecoder().decode(decode(data['index.html']));
+ // Change only the original resource references, not any of the message's contents.
+ html=html.replace(/\b(src|href|content)="([^"#]+)"/g,(all,attr,ref)=>{const n=ref.split('?')[0];return urls[n]?attr+'="'+urls[n]+'"':all;});
+ document.open();document.write(html);document.close();
+} catch(e){status.textContent='贺卡暂时加载不出来，请在手机浏览器中打开完整链接后重试。'; console.error(e);}
+})();
+</script></body></html>
